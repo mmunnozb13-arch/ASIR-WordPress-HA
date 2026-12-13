@@ -4,8 +4,6 @@
 
 **Screencast:** [enlace al vídeo](PENDIENTE_ENLACE_VIDEO)
 
-> **Nota para Marcos (borra este bloque antes de entregar):** quedan `PENDIENTE` el enlace al screencast y la línea de uso de IA de la bibliografía.
-
 ## Índice
 
 1. [Introducción](#1-introducción)
