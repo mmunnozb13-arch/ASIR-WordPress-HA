@@ -149,6 +149,21 @@ listen galera
     server db2Marcos 192.168.57.42:3306 check
     server db3Marcos 192.168.57.43:3306 check
 ```
+### Cómo volver a arrancar el clúster Galera
+
+Si se apagan todas las máquinas, ningún nodo puede arrancar MariaDB por sí solo, porque cada uno intenta unirse a los otros dos, que también están apagados. Hay que crear el clúster de nuevo desde un nodo y después arrancar los demás.
+
+**Automático:** basta con `vagrant up`. `galera-arranque.sh` se ejecuta en cada arranque; en `db1Marcos` marca el nodo como seguro y vuelve a crear el clúster, y `db2Marcos` y `db3Marcos` se unen a él.
+
+**A mano:**
+
+1. Ver qué nodo tiene los datos más recientes (el de mayor `seqno`, o el que tenga `safe_to_bootstrap: 1`):
+   `sudo cat /var/lib/mysql/grastate.dat`
+2. En ese nodo, poner `safe_to_bootstrap: 1` en ese fichero si no lo tiene y crear el clúster:
+   `sudo galera_new_cluster`
+3. En los otros dos nodos: `sudo systemctl start mariadb`
+4. Comprobar que el tamaño vuelve a ser 3:
+   `sudo mariadb -e "SHOW STATUS LIKE 'wsrep_cluster_size'"`
 
 ## 6. NFS y PHP-FPM
 
