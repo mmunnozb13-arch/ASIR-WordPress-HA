@@ -1,0 +1,4 @@
+# Contraseñas reales: no se suben
+.env
+# Carpeta interna de Vagrant
+.vagrant/

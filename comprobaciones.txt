@@ -1,0 +1,86 @@
+
+[1;34m===== 1. Estado de las máquinas =====[0m
+Current machine states:
+
+db1Marcos                 running (virtualbox)
+db2Marcos                 running (virtualbox)
+db3Marcos                 running (virtualbox)
+proxyBDMarcos             running (virtualbox)
+nfsMarcos                 running (virtualbox)
+web1Marcos                running (virtualbox)
+web2Marcos                running (virtualbox)
+balanceadorMarcos         running (virtualbox)
+
+This environment represents multiple VMs. The VMs are all listed
+above with their current state. For more information about a specific
+VM, run `vagrant status NAME`.
+
+[1;34m===== 2. Clúster Galera (tamaño, estado y nodos) =====[0m
+--- db1Marcos
++---------------------------+-------------------------------------------------+
+| Variable_name             | Value                                           |
++---------------------------+-------------------------------------------------+
+| wsrep_local_state_comment | Synced                                          |
+| wsrep_incoming_addresses  | 192.168.57.42:0,192.168.57.43:0,192.168.57.41:0 |
+| wsrep_cluster_size        | 3                                               |
+| wsrep_cluster_status      | Primary                                         |
++---------------------------+-------------------------------------------------+
+--- db2Marcos
++---------------------------+-------------------------------------------------+
+| Variable_name             | Value                                           |
++---------------------------+-------------------------------------------------+
+| wsrep_local_state_comment | Synced                                          |
+| wsrep_incoming_addresses  | 192.168.57.42:0,192.168.57.43:0,192.168.57.41:0 |
+| wsrep_cluster_size        | 3                                               |
+| wsrep_cluster_status      | Primary                                         |
++---------------------------+-------------------------------------------------+
+--- db3Marcos
++---------------------------+-------------------------------------------------+
+| Variable_name             | Value                                           |
++---------------------------+-------------------------------------------------+
+| wsrep_local_state_comment | Synced                                          |
+| wsrep_incoming_addresses  | 192.168.57.42:0,192.168.57.43:0,192.168.57.41:0 |
+| wsrep_cluster_size        | 3                                               |
+| wsrep_cluster_status      | Primary                                         |
++---------------------------+-------------------------------------------------+
+
+[1;34m===== 3. La BD se replica: se crea una tabla en db1 y se lee en db3 =====[0m
++----+-----------+
+| id | nodo      |
++----+-----------+
+|  3 | db1Marcos |
+|  6 | db1Marcos |
++----+-----------+
+
+[1;34m===== 4. proxyBD reparte las conexiones entre los nodos =====[0m
+db2Marcos
+db1Marcos
+db3Marcos
+db2Marcos
+db1Marcos
+db3Marcos
+
+[1;34m===== 5. NFS y PHP-FPM =====[0m
+/var/www/wordpress
+		192.168.56.0/24(sync,wdelay,hide,no_subtree_check,sec=sys,rw,secure,root_squash,no_all_squash)
+LISTEN 0      4096   192.168.56.20:9000       0.0.0.0:*          
+Filesystem                       Type  Size  Used Avail Use% Mounted on
+192.168.56.20:/var/www/wordpress nfs4   98G  1.7G   92G   2% /var/www/wordpress
+Filesystem                       Type  Size  Used Avail Use% Mounted on
+192.168.56.20:/var/www/wordpress nfs4   98G  1.7G   92G   2% /var/www/wordpress
+
+[1;34m===== 6. El balanceador reparte entre web1 y web2 (cabecera X-Servidor) =====[0m
+HTTP/2 200   x-servidor: web1marcos  
+HTTP/2 200   x-servidor: web2marcos  
+HTTP/2 200   x-servidor: web1marcos  
+HTTP/2 200   x-servidor: web2marcos  
+HTTP/2 200   x-servidor: web1marcos  
+HTTP/2 200   x-servidor: web2marcos  
+
+[1;34m===== 7. Redirección HTTP -> HTTPS =====[0m
+HTTP/1.1 301 Moved Permanently
+content-length: 0
+location: https://localhost:8443/
+
+[1;34m===== 8. HTTP/2 =====[0m
+Protocolo: HTTP/2
