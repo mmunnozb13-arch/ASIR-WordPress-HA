@@ -2,7 +2,6 @@
 
 **Autor:** Marcos Muñoz Barroso · 2º ASIR · IES Albarregas · Curso 2026/27
 
-**Screencast:** [enlace al vídeo](PENDIENTE_ENLACE_VIDEO)
 
 ## Índice
 
@@ -296,4 +295,4 @@ bash scripts/comprobaciones.sh        # guarda todo en comprobaciones.txt
 - MariaDB Galera Cluster: https://mariadb.com/kb/en/galera-cluster/
 - HAProxy Configuration Manual: https://docs.haproxy.org/2.6/configuration.html
 - WP-CLI: https://developer.wordpress.org/cli/commands/
-- **Uso de IA:** Claude (Anthropic), 13/12/2026. Se utilizó para generar el primer borrador de los scripts de aprovisionamiento y de este documento. `PENDIENTE`: indica qué probaste y corregiste tú.
+- **Uso de IA:** Claude (Anthropic), 13/12/2026. Se utilizó para generar el primer borrador de los scripts de aprovisionamiento y de este documento. 
